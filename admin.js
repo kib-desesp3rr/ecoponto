@@ -16,43 +16,63 @@ async function iniciarAdmin() {
     const voltar = document.getElementById('admin-voltar');
     const menu = document.getElementById('admin-menu');
     const titulo = document.getElementById('admin-secao-titulo');
-    const texto = document.getElementById('admin-secao-texto');
+    const conteudo = document.getElementById('admin-secao-conteudo');
+    let desmontarSecao;
 
     function voltarParaLogin(destino = 'conta.html') {
         conta.hidden = true;
         painel.hidden = true;
+        desmontarSecao?.();
         menu.replaceChildren();
         window.location.replace(destino);
     }
 
-    function mostrarPainel(admin) {
+    function mostrarPainel(cliente, admin) {
         const papel = papeisAdmin[admin.papel];
-        const botoes = ['inicio', ...papel.secoes].map(secao => {
+        const secoes = ['inicio', ...papel.secoes];
+        function abrirSecao(secao) {
+            desmontarSecao?.();
+            conteudo.replaceChildren();
+            const permitido = secoes.includes(secao);
+            const atual = permitido ? secao : 'inicio';
+            for (const botao of menu.querySelectorAll('button')) {
+                if (botao.dataset.secao === atual) botao.setAttribute('aria-current', 'page');
+                else botao.removeAttribute('aria-current');
+            }
+            titulo.textContent = secoesAdmin[atual];
+            if (!permitido) conteudo.append(elementoAdmin('p', 'Seu perfil não tem acesso a esta seção.', { role: 'alert' }));
+            const corpo = elementoAdmin('div');
+            conteudo.append(corpo);
+            desmontarSecao = atual === 'inicio'
+                ? mostrarTotaisAdmin(corpo, cliente, papel.secoes, navegar)
+                : montarCadastroAdmin(corpo, cliente, admin, atual);
+            titulo.focus();
+        }
+
+        function navegar(secao) {
+            history.replaceState(null, '', '#' + secao);
+            abrirSecao(secao);
+        }
+
+        const botoes = secoes.map(secao => {
             const botao = document.createElement('button');
             botao.type = 'button';
             botao.textContent = secoesAdmin[secao];
-            botao.addEventListener('click', () => {
-                menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
-                botao.setAttribute('aria-current', 'page');
-                titulo.textContent = secoesAdmin[secao];
-                texto.textContent = secao === 'inicio'
-                    ? 'Escolha uma seção no menu para conferir o acesso da sua conta.'
-                    : 'Esta seção será implementada em uma próxima etapa.';
-                titulo.focus();
-            });
+            botao.dataset.secao = secao;
+            botao.addEventListener('click', () => navegar(secao));
             return botao;
         });
-        botoes[0].setAttribute('aria-current', 'page');
         menu.replaceChildren(...botoes);
-        titulo.textContent = secoesAdmin.inicio;
-        texto.textContent = 'Escolha uma seção no menu para conferir o acesso da sua conta.';
         document.getElementById('admin-nome').textContent = admin.nome?.trim() || 'Administrador';
         document.getElementById('admin-papel').textContent = papel.nome;
         aviso.hidden = true;
         voltar.hidden = true;
         conta.hidden = false;
         painel.hidden = false;
-        titulo.focus();
+        abrirSecao(location.hash.slice(1) || 'inicio');
+        window.addEventListener('hashchange', () => {
+            if (!painel.hidden) abrirSecao(location.hash.slice(1) || 'inicio');
+        });
     }
 
     estado.textContent = 'Verificando o acesso ao painel…';
@@ -91,7 +111,7 @@ async function iniciarAdmin() {
             await encerrarSessaoAuth(cliente, chaveSessaoEcoPonto).catch(() => {});
             voltarParaLogin();
         });
-        mostrarPainel(admin);
+        mostrarPainel(cliente, admin);
     } catch {
         erro.textContent = 'Não foi possível verificar o acesso ao painel. Tente novamente.';
     } finally {

@@ -105,7 +105,7 @@
 
         <aside class="lista-ecopontos" aria-label="Endereços dos ecopontos">
             <div class="lista-ecopontos-cabecalho">
-                <h2>Pontos de coleta</h2>
+                <h2>Ecopontos</h2>
                 <span id="total-ecopontos" class="total-ecopontos">5 pontos</span>
             </div>
             <p id="aviso-catalogo" class="aviso-catalogo" role="status" hidden></p>
@@ -138,12 +138,17 @@
                 </li>
             </ul>
 
+            <section id="pontos-coleta-publicos" hidden aria-labelledby="titulo-pontos-coleta">
+                <h3 id="titulo-pontos-coleta">Outros pontos de coleta</h3>
+                <ul id="enderecos-pontos-coleta" aria-label="Lista de pontos de coleta"></ul>
+            </section>
             <p class="fonte-ecopontos"><a href="https://www.maua.sp.gov.br/Secretarias/Detalhes/32">Horários e materiais aceitos na Prefeitura de Mauá</a></p>
         </aside>
 
     </main>
 
     <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script src="dados-publicos.js" defer></script>
     <script src="mapa.js" defer></script>
 </body>
 </html>
