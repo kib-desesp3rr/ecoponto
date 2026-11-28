@@ -104,18 +104,6 @@ button, input { font: inherit; }
 .admin-erro { border-radius: 8px; padding: 8px 10px; background: #fcece9; color: #802b24; }
 .admin-estado:empty, .admin-erro:empty { display: none; }
 
-.conta-voltar {
-    display: inline-block;
-    margin-top: 14px;
-    color: var(--verde);
-    font-weight: 650;
-    text-underline-offset: 3px;
-}
-
-.conta-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.conta-acoes .conta-voltar { margin: 0; }
-#conta-email-ativa { overflow-wrap: anywhere; }
-
 .admin-conta { display: flex; align-items: center; gap: 14px; }
 .admin-conta strong { display: block; overflow-wrap: anywhere; }
 .admin-conta span { display: block; color: #d9ecdb; font-size: 13px; }
@@ -132,7 +120,6 @@ button, input { font: inherit; }
 }
 
 .admin-aviso-painel { width: min(calc(100% - 32px), 1120px); margin: 24px auto; }
-.admin-lateral .conta-voltar { margin-inline: 12px; }
 
 .admin-lateral, .admin-conteudo { background: #fff; border: 1px solid var(--borda); border-radius: 14px; }
 .admin-lateral { padding: 11px; }

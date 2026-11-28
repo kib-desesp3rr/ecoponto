@@ -1983,11 +1983,3 @@ header .menu-links a:hover, header .menu-links a[aria-current="page"] { color: #
     .container-form { margin: 24px 16px; }
 /* Fecha o bloco atual de estilos CSS. */
 }
-header .menu-links a.link-conta {
-    min-height: 34px;
-    justify-content: center;
-    padding: 5px 12px;
-    border: 1px solid #c8dfcaa6;
-    border-radius: 7px;
-    text-transform: none;
-}

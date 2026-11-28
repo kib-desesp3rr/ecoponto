@@ -18,11 +18,11 @@ async function iniciarAdmin() {
     const titulo = document.getElementById('admin-secao-titulo');
     const texto = document.getElementById('admin-secao-texto');
 
-    function voltarParaConta() {
+    function voltarParaLogin(destino = 'conta.html') {
         conta.hidden = true;
         painel.hidden = true;
         menu.replaceChildren();
-        window.location.replace('conta.html');
+        window.location.replace(destino);
     }
 
     function mostrarPainel(admin) {
@@ -57,24 +57,31 @@ async function iniciarAdmin() {
 
     estado.textContent = 'Verificando o acesso ao painel…';
     try {
+        if (!window.sessionStorage.getItem(chaveSessaoEcoPonto)) {
+            voltarParaLogin();
+            return;
+        }
+
         const cliente = await criarClienteAuth(chaveSessaoEcoPonto);
         const { data: { session } } = await cliente.auth.getSession();
         if (!session) {
-            voltarParaConta();
+            voltarParaLogin();
             return;
         }
         const { data: { user }, error: erroUsuario } = await cliente.auth.getUser();
         if (erroUsuario || !user) {
-            voltarParaConta();
+            await encerrarSessaoAuth(cliente, chaveSessaoEcoPonto).catch(() => {});
+            voltarParaLogin('conta.html?motivo=sessao');
             return;
         }
         const admin = await buscarAdministrador(cliente, user.id);
         if (!admin) {
-            voltarParaConta();
+            await encerrarSessaoAuth(cliente, chaveSessaoEcoPonto).catch(() => {});
+            voltarParaLogin('conta.html?motivo=permissao');
             return;
         }
         cliente.auth.onAuthStateChange(evento => {
-            if (evento === 'SIGNED_OUT') voltarParaConta();
+            if (evento === 'SIGNED_OUT') voltarParaLogin();
         });
         document.getElementById('admin-sair').addEventListener('click', async () => {
             painel.hidden = true;
@@ -82,7 +89,7 @@ async function iniciarAdmin() {
             aviso.hidden = false;
             estado.textContent = 'Encerrando a sessão…';
             await encerrarSessaoAuth(cliente, chaveSessaoEcoPonto).catch(() => {});
-            voltarParaConta();
+            voltarParaLogin();
         });
         mostrarPainel(admin);
     } catch {

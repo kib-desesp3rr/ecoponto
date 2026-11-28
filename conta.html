@@ -4,11 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; base-uri 'self'; form-action 'none'; object-src 'none'">
-    <title>Minha conta | EcoPonto</title>
+    <title>Acesso administrativo | EcoPonto</title>
     <link rel="stylesheet" href="admin.css">
     <script src="vendor/supabase/supabase-2.119.2.js" defer></script>
     <script src="auth-ecoponto.js" defer></script>
-    <script src="acesso-admin.js" defer></script>
     <script src="conta.js" defer></script>
 </head>
 <body>
@@ -23,35 +22,23 @@
     <main>
         <section class="admin-acesso" aria-labelledby="titulo-conta">
             <div class="admin-acesso-intro">
-                <h1 id="titulo-conta">Minha conta</h1>
-                <p>Entre com sua conta ou explore o EcoPonto como visitante.</p>
+                <h1 id="titulo-conta">Acesso administrativo</h1>
+                <p>Área reservada à equipe do EcoPonto.</p>
             </div>
             <div class="admin-acesso-formulario">
-                <div id="conta-acesso">
-                    <h2>Entrar</h2>
-                    <form id="form-conta" method="post" aria-busy="true">
-                        <fieldset id="campos-conta" disabled>
-                            <label for="conta-email">E-mail</label>
-                            <input id="conta-email" name="email" type="email" autocomplete="username" required>
-                            <label for="conta-senha">Senha</label>
-                            <input id="conta-senha" name="password" type="password" autocomplete="current-password" required>
-                            <button class="botao-entrar" type="submit">Entrar</button>
-                        </fieldset>
-                    </form>
-                    <a class="conta-voltar" href="index.html">Continuar como visitante</a>
-                </div>
-                <div id="conta-ativa" hidden>
-                    <h2 id="conta-titulo-ativa" tabindex="-1">Você entrou no EcoPonto</h2>
-                    <p id="conta-email-ativa"></p>
-                    <div class="conta-acoes">
-                        <a class="conta-voltar" href="index.html">Continuar no site</a>
-                        <a id="conta-painel-admin" class="conta-voltar" href="admin.html" hidden>Painel administrativo</a>
-                        <button id="conta-sair" class="botao-sair" type="button">Sair</button>
-                    </div>
-                </div>
+                <h2>Entrar</h2>
+                <form id="form-conta" method="post" aria-busy="true">
+                    <fieldset id="campos-conta" disabled>
+                        <label for="conta-email">E-mail</label>
+                        <input id="conta-email" name="email" type="email" autocomplete="username" required>
+                        <label for="conta-senha">Senha</label>
+                        <input id="conta-senha" name="password" type="password" autocomplete="current-password" required>
+                        <button class="botao-entrar" type="submit">Entrar</button>
+                    </fieldset>
+                </form>
                 <p id="conta-estado" class="admin-estado" role="status"></p>
                 <p id="conta-erro" class="admin-erro" role="alert"></p>
-                <noscript><p>Ative o JavaScript se quiser entrar na sua conta.</p></noscript>
+                <noscript><p>Ative o JavaScript para entrar no painel.</p></noscript>
             </div>
         </section>
     </main>
