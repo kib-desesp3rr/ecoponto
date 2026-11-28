@@ -27,9 +27,11 @@ function imagemPublica(url, alternativa) {
         const origem = new URL(url, document.baseURI);
         if (origem.protocol !== 'https:' && !(origem.protocol === 'http:' && origem.origin === location.origin)) return null;
         const imagem = document.createElement('img');
-        imagem.src = origem.href;
         imagem.alt = alternativa;
         imagem.loading = 'lazy';
+        imagem.decoding = 'async';
+        imagem.addEventListener('error', () => imagem.remove(), { once: true });
+        imagem.src = origem.href;
         return imagem;
     } catch {
         return null;

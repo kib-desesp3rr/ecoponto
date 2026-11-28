@@ -7,16 +7,20 @@ async function carregarPost() {
     }
 
     try {
-        const resposta = await fetch('api/posts/' + encodeURIComponent(slug), { cache: 'no-store' });
         let post;
-        if (resposta.status === 404 || resposta.status >= 500) {
+        try {
             [post] = await consultarDadosPublicos('posts', {
                 select: 'titulo,conteudo,categoria,autor,imagem_url,criado_em',
                 slug: 'eq.' + slug, publicado: 'eq.true', limit: '1',
             });
-        } else {
-            if (!resposta.ok) throw new Error('Postagem indisponível.');
-            post = await resposta.json();
+        } catch {
+            const resposta = await fetch('api/posts/' + encodeURIComponent(slug), {
+                cache: 'no-store', signal: AbortSignal.timeout(6500),
+            });
+            if (resposta.status !== 404) {
+                if (!resposta.ok) throw new Error('Postagem indisponível.');
+                post = await resposta.json();
+            }
         }
         if (!post) {
             container.textContent = 'Postagem não encontrada.';
@@ -35,7 +39,10 @@ async function carregarPost() {
         conteudo.className = 'post-conteudo-texto';
         conteudo.textContent = post.conteudo || '';
         container.replaceChildren(categoria, titulo, autor, data);
-        if (imagem) container.append(imagem);
+        if (imagem) {
+            imagem.className = 'post-imagem';
+            container.append(imagem);
+        }
         container.append(conteudo);
     } catch {
         container.textContent = 'Não foi possível carregar a postagem.';
